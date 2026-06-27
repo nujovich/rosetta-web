@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Rosetta — Datos de femicidios comparables">
+  <main>
+    <section class="hero">
+      <h1>Rosetta</h1>
+      <p class="tagline">
+        Estándar abierto y harmonizador de datos de femicidios para Argentina.
+        Múltiples fuentes, un solo lenguaje.
+      </p>
+      <div class="actions">
+        <a href="/fuentes" class="btn-primary">Ver fuentes</a>
+        <a href="https://github.com/nujovich/rosetta" class="btn-secondary">GitHub</a>
+      </div>
+    </section>
+
+    <section class="sources-preview">
+      <h2>Fuentes integradas</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>RNFJA</h3>
+          <span class="badge estatal-judicial">Estatal Judicial</span>
+          <p>Registro Nacional de Femicidios de la Justicia Argentina. Corte Suprema, datos abiertos .xls/.sav.</p>
+          <span class="count">7 tests golden</span>
+        </div>
+        <div class="card">
+          <h3>AQSNV</h3>
+          <span class="badge sociedad-civil">Sociedad Civil</span>
+          <p>Ahora Que Sí Nos Ven. Monitoreo diario de medios federales con equipo interdisciplinario.</p>
+          <span class="count">10 tests golden</span>
+        </div>
+        <div class="card">
+          <h3>Lucía Pérez</h3>
+          <span class="badge sociedad-civil">Sociedad Civil</span>
+          <p>Observatorio Lucía Pérez. Padrón público per-case, informes mensuales y anuales.</p>
+          <span class="count">10 tests golden</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2>¿Por qué Rosetta?</h2>
+      <p>
+        En Argentina, al menos cinco fuentes distintas miden femicidios:
+        la Corte Suprema, la Defensoría del Pueblo, La Casa del Encuentro,
+        Ahora Que Sí Nos Ven y el Observatorio Lucía Pérez. Cada una usa
+        definiciones y métodos distintos. Sus totales no cierran entre sí.
+      </p>
+      <p>
+        Rosetta <strong>no inventa un total propio</strong>. Toma lo que cada
+        fuente publica y lo normaliza a un estándar común para que los datos
+        sean <strong>comparables</strong> sin perder la metodología de cada una.
+      </p>
+    </section>
+
+    <section class="principles">
+      <h2>Principios</h2>
+      <ul>
+        <li><strong>Pluralidad de fuentes.</strong> Ninguna es «la verdad».</li>
+        <li><strong>Conteo por fuente.</strong> Nunca se suma entre fuentes.</li>
+        <li><strong>Reconciliación sin fusión.</strong> Se vincula, no se promedia.</li>
+        <li><strong>Dignidad del dato.</strong> Sin datos identificatorios.</li>
+        <li><strong>Resiliente.</strong> Si una fuente deja de publicar, sus datos sobreviven.</li>
+      </ul>
+    </section>
+  </main>
+</Layout>

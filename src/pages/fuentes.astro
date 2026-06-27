@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Fuentes integradas">
+  <main>
+    <h2>Fuentes integradas en el estándar Rosetta</h2>
+    <p style="color:var(--color-muted);margin-bottom:2rem">
+      Cada fuente tiene su propia metodología y definición. Rosetta las
+      normaliza sin fusionarlas: el conteo es <strong>siempre por fuente</strong>.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>RNFJA</h3>
+        <span class="badge estatal-judicial">Estatal Judicial</span>
+        <p>Registro Nacional de Femicidios de la Justicia Argentina. Oficina de la Mujer — Corte Suprema de Justicia de la Nación.</p>
+        <ul>
+          <li><strong>Método:</strong> Registro judicial</li>
+          <li><strong>Categorías:</strong> Femicidio directo, vinculado, travesticidio/transfemicidio</li>
+          <li><strong>Alineado UNODC:</strong> Sí</li>
+          <li><strong>Formato:</strong> .xls / .sav</li>
+          <li><strong>Tests:</strong> 7 golden</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>AQSNV</h3>
+        <span class="badge sociedad-civil">Sociedad Civil</span>
+        <p>Ahora Que Sí Nos Ven. Monitoreo diario de medios gráficos, audiovisuales y digitales de alcance federal.</p>
+        <ul>
+          <li><strong>Método:</strong> Monitoreo de medios</li>
+          <li><strong>Categorías:</strong> Femicidio, travesticidio/transfemicidio, instigación al suicidio</li>
+          <li><strong>Equipo:</strong> Programación, comunicación con perspectiva de género, abogadas</li>
+          <li><strong>Formato:</strong> CSV / XLSX</li>
+          <li><strong>Tests:</strong> 10 golden</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Lucía Pérez</h3>
+        <span class="badge sociedad-civil">Sociedad Civil</span>
+        <p>Observatorio Lucía Pérez. Padrón público per-case con monitoreo diario de medios nacionales y locales.</p>
+        <ul>
+          <li><strong>Método:</strong> Monitoreo de medios</li>
+          <li><strong>Categorías:</strong> Femicidio directo, vinculado, travesticidio, suicidio feminicida, instigación al suicidio</li>
+          <li><strong>Diferencial:</strong> Padrón público con datos por caso</li>
+          <li><strong>Formato:</strong> CSV / XLSX</li>
+          <li><strong>Tests:</strong> 10 golden</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="about">
+      <h2>En radar</h2>
+      <p style="color:var(--color-muted)">
+        Fuentes en exploración para futuros adaptadores:
+        <strong>SNIC</strong> (datos.gob.ar, estatal ejecutivo, validación cruzada provincial),
+        <strong>Observatorio de Seguimiento de Causas</strong> (CSJN, respuesta estatal),
+        <strong>OFDPN</strong>, <strong>La Casa del Encuentro</strong>, <strong>MuMaLá</strong>.
+      </p>
+    </section>
+  </main>
+</Layout>
