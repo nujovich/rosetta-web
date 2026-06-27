@@ -4,7 +4,9 @@ Explorador web del estándar **Rosetta**: visualización de datos de femicidios
 normalizados de Argentina. Construido con **Astro 7.0**.
 
 Consume la librería [`nujovich/rosetta`](https://github.com/nujovich/rosetta)
-como dependencia para la capa de datos.
+como dependencia para la capa de datos. Sincronizado con Rosetta **v0.2.0**:
+cuatro fuentes per-case (RNFJA, RNFJA·Sentencias, AQSNV, Lucía Pérez) y una
+fuente de referencia agregada (SNIC).
 
 ## Stack
 

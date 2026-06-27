@@ -10,6 +10,7 @@ import Layout from '../layouts/Layout.astro';
       normaliza sin fusionarlas: el conteo es <strong>siempre por fuente</strong>.
     </p>
 
+    <h3 style="color:var(--color-text);margin-bottom:1rem">Fuentes per-case (producen caso reportado)</h3>
     <div class="grid">
       <div class="card">
         <h3>RNFJA</h3>
@@ -21,6 +22,20 @@ import Layout from '../layouts/Layout.astro';
           <li><strong>Alineado UNODC:</strong> Sí</li>
           <li><strong>Formato:</strong> .xls / .sav</li>
           <li><strong>Tests:</strong> 7 golden</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>RNFJA · Sentencias</h3>
+        <span class="badge estatal-judicial">Estatal Judicial</span>
+        <p>Observatorio de Seguimiento de Causas Judiciales y Sentencias de Femicidio Directo (OM-CSJN). Variante del RNFJA: el RNFJA registra el hecho, este Observatorio trackea el desenlace judicial.</p>
+        <ul>
+          <li><strong>Método:</strong> Registro judicial</li>
+          <li><strong>Foco:</strong> respuesta_estatal — estado de causa, condena, pena, fecha de sentencia</li>
+          <li><strong>Pregunta que habilita:</strong> «de los femicidios registrados por la Corte, ¿cuántos terminaron en condena?»</li>
+          <li><strong>Alineado UNODC:</strong> Sí</li>
+          <li><strong>Formato:</strong> .xls / .sav</li>
+          <li><strong>Tests:</strong> 10 golden</li>
         </ul>
       </div>
 
@@ -51,13 +66,38 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
 
+    <h2 style="margin-top:3rem">Fuentes de referencia</h2>
+    <p style="color:var(--color-muted);margin-bottom:2rem">
+      No todas las fuentes son per-case. Algunas publican <strong>sólo agregados</strong>
+      (tasas por provincia/año). Rosetta no las fuerza al modelo de casos —eso
+      inventaría hechos— sino que las trata como capa de <strong>validación cruzada</strong>:
+      contrastar la tasa oficial de una jurisdicción contra lo que captan las fuentes per-case.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>SNIC</h3>
+        <span class="badge estatal-ejecutivo">Estatal Ejecutivo</span>
+        <span class="badge referencia">Referencia</span>
+        <p>Sistema Nacional de Información Criminal — Dirección Nacional de Estadística Criminal, Ministerio de Seguridad. Publicado vía la API de series de tiempo de datos.gob.ar.</p>
+        <ul>
+          <li><strong>Método:</strong> Registro administrativo</li>
+          <li><strong>Produce:</strong> Serie agregada (tasa cada 100.000 hab.), NO caso_reportado</li>
+          <li><strong>Cobertura:</strong> Todas las provincias, 2016–2025</li>
+          <li><strong>Uso:</strong> Validación cruzada provincial, no alimenta el conteo per-case</li>
+          <li><strong>Formato:</strong> API JSON / CSV</li>
+          <li><strong>Tests:</strong> 7 golden</li>
+        </ul>
+      </div>
+    </div>
+
     <section class="about">
       <h2>En radar</h2>
       <p style="color:var(--color-muted)">
-        Fuentes en exploración para futuros adaptadores:
-        <strong>SNIC</strong> (datos.gob.ar, estatal ejecutivo, validación cruzada provincial),
-        <strong>Observatorio de Seguimiento de Causas</strong> (CSJN, respuesta estatal),
-        <strong>OFDPN</strong>, <strong>La Casa del Encuentro</strong>, <strong>MuMaLá</strong>.
+        Fuentes conocidas en exploración para futuros adaptadores:
+        <strong>OFDPN</strong> (Defensoría del Pueblo de la Nación),
+        <strong>La Casa del Encuentro</strong> (Obs. «Adriana Marisel Zambrano»),
+        <strong>MuMaLá</strong> (Mujeres de la Matria Latinoamericana).
       </p>
     </section>
   </main>

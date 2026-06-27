@@ -18,12 +18,22 @@ import Layout from '../layouts/Layout.astro';
 
     <section class="sources-preview">
       <h2>Fuentes integradas</h2>
+      <p class="subtitle">
+        Cuatro fuentes <strong>per-case</strong> (un caso reportado por víctima) y
+        una fuente de <strong>referencia</strong> agregada para validación cruzada.
+      </p>
       <div class="grid">
         <div class="card">
           <h3>RNFJA</h3>
           <span class="badge estatal-judicial">Estatal Judicial</span>
           <p>Registro Nacional de Femicidios de la Justicia Argentina. Corte Suprema, datos abiertos .xls/.sav.</p>
           <span class="count">7 tests golden</span>
+        </div>
+        <div class="card">
+          <h3>RNFJA · Sentencias</h3>
+          <span class="badge estatal-judicial">Estatal Judicial</span>
+          <p>Observatorio de Seguimiento de Causas y Sentencias de Femicidio (OM-CSJN). Trackea el desenlace judicial: condena, pena, fecha de sentencia.</p>
+          <span class="count">10 tests golden</span>
         </div>
         <div class="card">
           <h3>AQSNV</h3>
@@ -36,6 +46,13 @@ import Layout from '../layouts/Layout.astro';
           <span class="badge sociedad-civil">Sociedad Civil</span>
           <p>Observatorio Lucía Pérez. Padrón público per-case, informes mensuales y anuales.</p>
           <span class="count">10 tests golden</span>
+        </div>
+        <div class="card">
+          <h3>SNIC</h3>
+          <span class="badge estatal-ejecutivo">Estatal Ejecutivo</span>
+          <span class="badge referencia">Referencia</span>
+          <p>Sistema Nacional de Información Criminal (datos.gob.ar). Tasas agregadas por provincia: no son casos, sirven de validación cruzada.</p>
+          <span class="count">7 tests golden</span>
         </div>
       </div>
     </section>
