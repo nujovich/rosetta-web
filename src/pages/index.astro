@@ -1,5 +1,65 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { loadSnapshot, indexarPorId } from '../lib/rosetta-db.ts';
+
+// Datos reales tomados de la base en tiempo de build. Si no hay DATABASE_URL o
+// la base no responde, `snap` es null y las tarjetas caen a la nota estática.
+const snap = await loadSnapshot();
+const idx = snap ? indexarPorId(snap) : null;
+
+// Tarjetas de fuentes: descripción curada + conteo real inyectado por id.
+const cards = [
+  {
+    id: 'rnfja',
+    title: 'RNFJA',
+    badges: [['estatal-judicial', 'Estatal Judicial']],
+    desc: 'Registro Nacional de Femicidios de la Justicia Argentina. Corte Suprema, datos abiertos .xls/.sav.',
+    tests: 7,
+  },
+  {
+    id: 'rnfja-sentencias',
+    title: 'RNFJA · Sentencias',
+    badges: [['estatal-judicial', 'Estatal Judicial']],
+    desc: 'Observatorio de Seguimiento de Causas y Sentencias de Femicidio (OM-CSJN). Trackea el desenlace judicial: condena, pena, fecha de sentencia.',
+    tests: 10,
+  },
+  {
+    id: 'aqsnv',
+    title: 'AQSNV',
+    badges: [['sociedad-civil', 'Sociedad Civil']],
+    desc: 'Ahora Que Sí Nos Ven. Monitoreo diario de medios federales con equipo interdisciplinario.',
+    tests: 10,
+  },
+  {
+    id: 'lucia-perez',
+    title: 'Lucía Pérez',
+    badges: [['sociedad-civil', 'Sociedad Civil']],
+    desc: 'Observatorio Lucía Pérez. Padrón público per-case, informes mensuales y anuales.',
+    tests: 10,
+  },
+  {
+    id: 'snic',
+    title: 'SNIC',
+    badges: [
+      ['estatal-ejecutivo', 'Estatal Ejecutivo'],
+      ['referencia', 'Referencia'],
+    ],
+    desc: 'Sistema Nacional de Información Criminal (datos.gob.ar). Tasas agregadas por provincia: no son casos, sirven de validación cruzada.',
+    tests: 7,
+  },
+];
+
+// Etiqueta del pie de cada tarjeta: conteo real si la fuente está cargada en la
+// base; si no, el número de tests golden (comportamiento previo).
+function etiquetaConteo(id: string, tests: number): string {
+  const s = idx?.get(id);
+  if (!s) return `${tests} tests golden`;
+  if (s.series > 0 && s.casos === 0) return `${s.series} puntos de serie`;
+  return `${s.casos} casos reportados`;
+}
+
+const fmt = new Intl.NumberFormat('es-AR');
+const generado = snap ? new Date(snap.generadoEn).toLocaleDateString('es-AR') : null;
 ---
 
 <Layout title="Rosetta — Datos de femicidios comparables">
@@ -14,6 +74,25 @@ import Layout from '../layouts/Layout.astro';
         <a href="/fuentes" class="btn-primary">Ver fuentes</a>
         <a href="https://github.com/nujovich/rosetta" class="btn-secondary">GitHub</a>
       </div>
+
+      {
+        snap && (
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-num">{fmt.format(snap.totalFuentes)}</span>
+              <span class="stat-label">fuentes en base</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">{fmt.format(snap.totalCasos)}</span>
+              <span class="stat-label">casos reportados</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">{fmt.format(snap.totalSeries)}</span>
+              <span class="stat-label">puntos de serie</span>
+            </div>
+          </div>
+        )
+      }
     </section>
 
     <section class="sources-preview">
@@ -23,38 +102,24 @@ import Layout from '../layouts/Layout.astro';
         una fuente de <strong>referencia</strong> agregada para validación cruzada.
       </p>
       <div class="grid">
-        <div class="card">
-          <h3>RNFJA</h3>
-          <span class="badge estatal-judicial">Estatal Judicial</span>
-          <p>Registro Nacional de Femicidios de la Justicia Argentina. Corte Suprema, datos abiertos .xls/.sav.</p>
-          <span class="count">7 tests golden</span>
-        </div>
-        <div class="card">
-          <h3>RNFJA · Sentencias</h3>
-          <span class="badge estatal-judicial">Estatal Judicial</span>
-          <p>Observatorio de Seguimiento de Causas y Sentencias de Femicidio (OM-CSJN). Trackea el desenlace judicial: condena, pena, fecha de sentencia.</p>
-          <span class="count">10 tests golden</span>
-        </div>
-        <div class="card">
-          <h3>AQSNV</h3>
-          <span class="badge sociedad-civil">Sociedad Civil</span>
-          <p>Ahora Que Sí Nos Ven. Monitoreo diario de medios federales con equipo interdisciplinario.</p>
-          <span class="count">10 tests golden</span>
-        </div>
-        <div class="card">
-          <h3>Lucía Pérez</h3>
-          <span class="badge sociedad-civil">Sociedad Civil</span>
-          <p>Observatorio Lucía Pérez. Padrón público per-case, informes mensuales y anuales.</p>
-          <span class="count">10 tests golden</span>
-        </div>
-        <div class="card">
-          <h3>SNIC</h3>
-          <span class="badge estatal-ejecutivo">Estatal Ejecutivo</span>
-          <span class="badge referencia">Referencia</span>
-          <p>Sistema Nacional de Información Criminal (datos.gob.ar). Tasas agregadas por provincia: no son casos, sirven de validación cruzada.</p>
-          <span class="count">7 tests golden</span>
-        </div>
+        {
+          cards.map((c) => (
+            <div class="card">
+              <h3>{c.title}</h3>
+              {c.badges.map(([cls, txt]) => (
+                <span class={`badge ${cls}`}>{txt}</span>
+              ))}
+              <p>{c.desc}</p>
+              <span class="count">{etiquetaConteo(c.id, c.tests)}</span>
+            </div>
+          ))
+        }
       </div>
+      {
+        generado && (
+          <p class="data-note">Números en vivo desde la base Rosetta · foto del {generado}.</p>
+        )
+      }
     </section>
 
     <section class="about">

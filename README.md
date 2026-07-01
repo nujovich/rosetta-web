@@ -23,6 +23,27 @@ npm run build      # genera static/ en dist/
 npm run typecheck  # astro check
 ```
 
+## Datos: conexión a la base en build time
+
+El sitio es **estático**, pero los números (casos por fuente, puntos de serie)
+se leen de la base Rosetta **en tiempo de build** y quedan congelados en el HTML.
+La capa de acceso vive en `src/lib/rosetta-db.ts` y sólo necesita un
+`DATABASE_URL` de Postgres estándar — la misma base que llena la etapa `load` de
+[`nujovich/rosetta`](https://github.com/nujovich/rosetta) (ver su
+`docker-compose.yml`).
+
+```bash
+# levantá y cargá la base en el repo de rosetta (docker compose up + db:migrate + db:load),
+# después construí el sitio apuntando a esa base:
+DATABASE_URL=postgres://rosetta:rosetta@localhost:5432/rosetta npm run build
+```
+
+**Degradación con gracia:** si no hay `DATABASE_URL`, o la base no responde, o
+todavía no se migró, el build NO se rompe: las páginas caen al contenido estático
+(las tarjetas muestran su ficha y el número de tests golden en vez del conteo
+real). Así el deploy funciona con o sin base. Copiá `.env.example` a `.env` para
+desarrollo local.
+
 ## Licencia
 
 Código MIT, datos CC BY 4.0 / ODbL.

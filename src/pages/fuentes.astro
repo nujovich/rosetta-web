@@ -1,5 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { loadSnapshot, indexarPorId } from '../lib/rosetta-db.ts';
+
+// Conteos reales de la base (build time). Sin base: `idx` es null y las tarjetas
+// muestran su ficha estática sin la línea "En base".
+const snap = await loadSnapshot();
+const idx = snap ? indexarPorId(snap) : null;
+const fmt = new Intl.NumberFormat('es-AR');
+
+// Línea de conteo real para una fuente, o null si no está cargada en la base.
+function enBase(id: string): string | null {
+  const s = idx?.get(id);
+  if (!s) return null;
+  return s.series > 0 && s.casos === 0
+    ? `${fmt.format(s.series)} puntos de serie`
+    : `${fmt.format(s.casos)} casos reportados`;
+}
 ---
 
 <Layout title="Fuentes integradas">
@@ -17,6 +33,7 @@ import Layout from '../layouts/Layout.astro';
         <span class="badge estatal-judicial">Estatal Judicial</span>
         <p>Registro Nacional de Femicidios de la Justicia Argentina. Oficina de la Mujer — Corte Suprema de Justicia de la Nación.</p>
         <ul>
+          {enBase('rnfja') && <li><strong>En base:</strong> {enBase('rnfja')}</li>}
           <li><strong>Método:</strong> Registro judicial</li>
           <li><strong>Categorías:</strong> Femicidio directo, vinculado, travesticidio/transfemicidio</li>
           <li><strong>Alineado UNODC:</strong> Sí</li>
@@ -30,6 +47,7 @@ import Layout from '../layouts/Layout.astro';
         <span class="badge estatal-judicial">Estatal Judicial</span>
         <p>Observatorio de Seguimiento de Causas Judiciales y Sentencias de Femicidio Directo (OM-CSJN). Variante del RNFJA: el RNFJA registra el hecho, este Observatorio trackea el desenlace judicial.</p>
         <ul>
+          {enBase('rnfja-sentencias') && <li><strong>En base:</strong> {enBase('rnfja-sentencias')}</li>}
           <li><strong>Método:</strong> Registro judicial</li>
           <li><strong>Foco:</strong> respuesta_estatal — estado de causa, condena, pena, fecha de sentencia</li>
           <li><strong>Pregunta que habilita:</strong> «de los femicidios registrados por la Corte, ¿cuántos terminaron en condena?»</li>
@@ -44,6 +62,7 @@ import Layout from '../layouts/Layout.astro';
         <span class="badge sociedad-civil">Sociedad Civil</span>
         <p>Ahora Que Sí Nos Ven. Monitoreo diario de medios gráficos, audiovisuales y digitales de alcance federal.</p>
         <ul>
+          {enBase('aqsnv') && <li><strong>En base:</strong> {enBase('aqsnv')}</li>}
           <li><strong>Método:</strong> Monitoreo de medios</li>
           <li><strong>Categorías:</strong> Femicidio, travesticidio/transfemicidio, instigación al suicidio</li>
           <li><strong>Equipo:</strong> Programación, comunicación con perspectiva de género, abogadas</li>
@@ -57,6 +76,7 @@ import Layout from '../layouts/Layout.astro';
         <span class="badge sociedad-civil">Sociedad Civil</span>
         <p>Observatorio Lucía Pérez. Padrón público per-case con monitoreo diario de medios nacionales y locales.</p>
         <ul>
+          {enBase('lucia-perez') && <li><strong>En base:</strong> {enBase('lucia-perez')}</li>}
           <li><strong>Método:</strong> Monitoreo de medios</li>
           <li><strong>Categorías:</strong> Femicidio directo, vinculado, travesticidio, suicidio feminicida, instigación al suicidio</li>
           <li><strong>Diferencial:</strong> Padrón público con datos por caso</li>
@@ -81,6 +101,7 @@ import Layout from '../layouts/Layout.astro';
         <span class="badge referencia">Referencia</span>
         <p>Sistema Nacional de Información Criminal — Dirección Nacional de Estadística Criminal, Ministerio de Seguridad. Publicado vía la API de series de tiempo de datos.gob.ar.</p>
         <ul>
+          {enBase('snic') && <li><strong>En base:</strong> {enBase('snic')}</li>}
           <li><strong>Método:</strong> Registro administrativo</li>
           <li><strong>Produce:</strong> Serie agregada (tasa cada 100.000 hab.), NO caso_reportado</li>
           <li><strong>Cobertura:</strong> Todas las provincias, 2016–2025</li>
